@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PruebaIA - Departamentos</title>
+    <link rel="stylesheet" href="departments.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Gestión de Departamentos</h1>
+                <div class="header-actions">
+                    <nav class="nav-links">
+                        <a href="employees.html" class="nav-link">Empleados</a>
+                        <a href="departments.html" class="nav-link active">Departamentos</a>
+                    </nav>
+                    <span id="userInfo" class="user-info"></span>
+                    <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filtros y búsqueda -->
+        <section class="filters">
+            <div class="filter-group">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre de departamento..." class="search-input">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">Todos los estados</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <button id="addDepartmentBtn" class="btn btn-primary">+ Nuevo Departamento</button>
+            </div>
+        </section>
+
+        <!-- Tabla de departamentos -->
+        <section class="table-section">
+            <div class="table-container">
+                <table class="departments-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Estado</th>
+                            <th>Empleados</th>
+                            <th>Fecha Creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departmentsTableBody">
+                        <!-- Los departamentos se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Paginación -->
+            <div class="pagination">
+                <div class="page-info">
+                    <span id="pageInfo">Mostrando 0-0 de 0 departamentos</span>
+                </div>
+                <div class="page-controls">
+                    <button id="prevPage" class="btn btn-secondary">Anterior</button>
+                    <button id="nextPage" class="btn btn-secondary">Siguiente</button>
+                    <select id="pageSizeSelect" class="page-size-select">
+                        <option value="10">10 por página</option>
+                        <option value="25">25 por página</option>
+                        <option value="50">50 por página</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Cargando departamentos...</p>
+        </div>
+
+        <!-- Mensajes -->
+        <div id="messageContainer" class="message-container"></div>
+    </div>
+
+    <!-- Modal para crear/editar departamento -->
+    <div id="departmentModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Departamento</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="departmentForm" class="department-form">
+                <div class="form-group">
+                    <label for="name">Nombre del Departamento *</label>
+                    <input type="text" id="name" name="name" required maxlength="100" placeholder="Ej: Recursos Humanos">
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isActive" name="isActive" checked>
+                        Departamento activo
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary close-btn">Cancelar</button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para ver empleados del departamento -->
+    <div id="employeesModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="employeesModalTitle">Empleados del Departamento</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="employees-list">
+                <div id="employeesContent" class="employees-content">
+                    <!-- Lista de empleados se cargará aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="departments.js"></script>
+</body>
+</html>
